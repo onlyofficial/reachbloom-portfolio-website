@@ -1,0 +1,235 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: var(--font-instrument), Georgia, 'Times New Roman', serif;
+
+  --color-ink: #060b18;
+  --color-ink-2: #0d1528;
+  --color-cream: #f4efe6;
+  --color-cream-2: #e7e0d2;
+  --color-blue: #2b4bff;
+  --color-blue-deep: #1b36df;
+  --color-coral: #ff5b35;
+  --color-coral-deep: #e84823;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-coral);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 3px;
+  }
+
+  section[id],
+  main[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer components {
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(244, 239, 230, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 239, 230, 0.055) 1px, transparent 1px);
+    background-size: 88px 88px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 95%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 95%);
+  }
+
+  .hero-clean {
+    font-family: var(--font-hero), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  .hero-brush {
+    position: absolute;
+    left: -0.08em;
+    bottom: -0.1em;
+    z-index: 0;
+    width: 116%;
+    height: 0.86em;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .hero-brush-text {
+    color: #0b1220;
+    -webkit-text-stroke: 0.085em #ffffff;
+    paint-order: stroke fill;
+  }
+
+  .hero-subheading {
+    font-family: var(--font-hero-poppins), 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+
+  .about-clean {
+    font-family: var(--font-about), 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .about-mono {
+    font-family: var(--font-about-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .proof-clean {
+    font-family: var(--font-proof), 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Halftone dots, echoing the team portraits. */
+  .contact-dots {
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.34) 1.6px, transparent 2px);
+    background-size: 11px 11px;
+    -webkit-mask-image: radial-gradient(90% 60% at 100% 0%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(90% 60% at 100% 0%, #000 0%, transparent 75%);
+  }
+
+  .hero-team-card {
+    transform-origin: 50% 85%;
+    transition:
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.5s ease;
+    will-change: transform;
+  }
+
+  .hero-team-card[data-position='0'] {
+    z-index: 3;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  .hero-team-card[data-position='1'] {
+    z-index: 2;
+    opacity: 1;
+    transform: translate3d(10px, 12px, 0) rotate(2deg) scale(0.96);
+  }
+
+  .hero-team-card[data-position='2'] {
+    z-index: 1;
+    opacity: 0.92;
+    transform: translate3d(20px, 24px, 0) rotate(4deg) scale(0.92);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-rise {
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .orbit-spin {
+    animation: orbit-spin 24s linear infinite;
+  }
+
+  .marquee-track {
+    animation: marquee 38s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .service-enter {
+    animation: service-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes service-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-rise,
+  .orbit-spin,
+  .marquee-track,
+  .service-enter {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-team-card {
+    transition: none;
+  }
+}
